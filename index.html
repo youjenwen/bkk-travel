@@ -1,1254 +1,471 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>曼谷行程 12/25–1/5</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      /* VOICE: 輕鬆、實用，像同行朋友手上的旅行手冊
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>曼谷行程 12/25–1/5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 輕鬆、實用，像同行朋友手上的旅行手冊
    IDEA: 一疊曼谷乘車票＋手寫行程本，每天一張票
    PICTURE: 昭披耶河夕陽、鄭王廟塔尖與天際線剪影
    COLOUR+TYPE: 深青綠河水為主、寺廟金為輔、九重葛粉為點綴；Noto Sans TC
    LAYOUT: 首屏標題＋航班飯店＋河景；每日票卡橫向導覽；每日一節時間表 */
-      :root {
-        color-scheme: light dark;
-        --bg: light-dark(#fbf8f1, #0b1a19);
-        --ink: light-dark(#14211f, #eef3ef);
-        --mute: light-dark(#5b6b67, #a6b8b3);
-        --teal: light-dark(#0d4b46, #0f3a36);
-        --gold: light-dark(#e8a317, #f2b632);
-        --pink: light-dark(#d2386c, #ff6f9b);
-        --card: light-dark(#fff, #132624);
-        --line: light-dark(#e6dfcf, #24403c);
-      }
-      :root[data-theme="light"] {
-        color-scheme: light;
-      }
-      :root[data-theme="dark"] {
-        color-scheme: dark;
-      }
-      * {
-        box-sizing: border-box;
-        min-width: 0;
-      }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font:
-          16px/1.65 "Noto Sans TC",
-          system-ui,
-          sans-serif;
-        overflow-x: clip;
-      }
-      h1,
-      h2,
-      h3 {
-        line-height: 1.15;
-        text-wrap: balance;
-        margin: 0;
-      }
-      b {
-        font-weight: 700;
-      }
-      a {
-        color: inherit;
-      }
-      .band {
-        padding: clamp(28px, 4vw, 64px) max(5vw, 16px);
-      }
-      .wrap {
-        max-width: 1100px;
-        margin: 0 auto;
-      }
-      .scroll {
-        overflow-x: auto;
-      }
-      .scroll a {
-        flex: none;
-      }
-      html {
-        scroll-padding-top: 84px;
-        scroll-behavior: smooth;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          animation: none !important;
-          transition: none !important;
-        }
-        html {
-          scroll-behavior: auto;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <style>
-      .hero {
-        background: var(--teal);
-        color: #f4efe2;
-        padding-bottom: 0;
-        position: relative;
-        overflow: hidden;
-      }
-      .hero .wrap {
-        display: grid;
-        gap: 28px;
-      }
-      .hero h1 {
-        font-size: clamp(34px, 6vw, 54px);
-        font-weight: 900;
-        letter-spacing: 0.01em;
-      }
-      .hero .sub {
-        font-size: 18px;
-        color: #cfe3dc;
-        margin-top: 10px;
-      }
-      .facts {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-        gap: 14px;
-      }
-      .fact {
-        background: rgba(255, 255, 255, 0.07);
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        border-radius: 14px;
-        padding: 16px 18px;
-        font-size: 15px;
-      }
-      .fact h3 {
-        font-size: 13px;
-        font-weight: 500;
-        color: #f2c96a;
-        margin-bottom: 6px;
-      }
-      .fact .big {
-        font-size: 20px;
-        font-weight: 700;
-        color: #fff;
-        line-height: 1.3;
-      }
-      .fact ul {
-        margin: 8px 0 0;
-        padding-left: 1.1em;
-        color: #d9e6e1;
-      }
-      .fact .warn {
-        color: #ffd27a;
-        font-weight: 700;
-      }
-      .river {
-        display: block;
-        width: 100%;
-        height: auto;
-        margin-top: 8px;
-      }
-    </style>
-    <header class="band hero">
-      <div class="wrap">
-        <div>
-          <h1>曼谷 11 晚行程</h1>
-          <p class="sub">2026/12/25（五）抵達 → 2027/1/5（二）凌晨回程</p>
-        </div>
-        <div class="facts">
-          <div class="fact">
-            <h3>航班｜中華航空</h3>
-            <div class="big">去程 12/25 CI 835</div>
-            <div>13:50 桃園 T1（台灣時間）→ 16:45 曼谷 BKK（泰國時間）</div>
-            <div class="big" style="margin-top: 8px">回程 1/5 CI 838</div>
-            <div>02:35 曼谷 BKK（泰國時間）→ 07:15 桃園 T1（台灣時間）</div>
-            <ul>
-              <li>去程 10:50 前到桃園機場第一航廈（起飛前 3 小時）</li>
-              <li class="warn">回程＝1/4（一）深夜 22:45 就要出發去機場</li>
-              <li>泰國比台灣慢 1 小時</li>
-            </ul>
-          </div>
-          <div class="fact">
-            <h3>住宿 1｜12/25–12/30（5 晚）</h3>
-            <div class="big">Sachas Hotel UNO Asoke</div>
-            <ul>
-              <li>Sukhumvit Soi 19，近 BTS Asok／MRT Sukhumvit</li>
-              <li>入住 14:00 起，退房 12:00 前</li>
-            </ul>
-          </div>
-          <div class="fact">
-            <h3>住宿 2｜12/30–1/5（6 晚）</h3>
-            <div class="big">karaarom hotel</div>
-            <ul>
-              <li>Sukhumvit Soi 36，近 BTS Thong Lo</li>
-              <li>入住 15:00 起；押金 THB 2,000 現金，退房退還</li>
-              <li>飯店不提供網路 → eSIM／SIM 流量買多一點</li>
-              <li>1/4 晚上房間還在，22:30 退房已確認</li>
-            </ul>
-          </div>
-        </div>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f1,#0b1a19);--ink:light-dark(#14211f,#eef3ef);--mute:light-dark(#5b6b67,#a6b8b3);--teal:light-dark(#0d4b46,#0f3a36);--gold:light-dark(#e8a317,#f2b632);--pink:light-dark(#d2386c,#ff6f9b);--card:light-dark(#fff,#132624);--line:light-dark(#e6dfcf,#24403c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+b{font-weight:700}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+html{scroll-padding-top:87px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--teal);color:#f4efe2;padding-bottom:0;position:relative;overflow:hidden}
+.hero .wrap{display:grid;gap:28px}
+.hero h1{font-size:clamp(34px,6vw,54px);font-weight:900;letter-spacing:.01em}
+.hero .sub{font-size:18px;color:#cfe3dc;margin-top:10px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.fact{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:16px 18px;font-size:15px}
+.fact h3{font-size:13px;font-weight:500;color:#f2c96a;margin-bottom:6px}
+.fact .big{font-size:20px;font-weight:700;color:#fff;line-height:1.3}
+.fact ul{margin:8px 0 0;padding-left:1.1em;color:#d9e6e1}
+.fact .warn{color:#ffd27a;font-weight:700}
+.river{display:block;width:100%;height:auto;margin-top:8px}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>曼谷 11 晚行程</h1>
+      <p class="sub">2026/12/25（五）抵達 → 2027/1/5（二）凌晨回程</p>
+    </div>
+    <div class="facts">
+      <div class="fact">
+        <h3>航班｜中華航空</h3>
+        <div class="big">去程 12/25 CI 835</div>
+        <div>13:50 桃園 T1（台灣時間）→ 16:45 曼谷 BKK（泰國時間）</div>
+        <div class="big" style="margin-top:8px">回程 1/5 CI 838</div>
+        <div>02:35 曼谷 BKK（泰國時間）→ 07:15 桃園 T1（台灣時間）</div>
+        <ul><li>去程 10:50 前到桃園機場第一航廈（起飛前 3 小時）</li><li class="warn">回程＝1/4（一）深夜 22:45 就要出發去機場</li><li>泰國比台灣慢 1 小時</li></ul>
       </div>
-      <svg
-        class="river"
-        viewBox="0 0 1200 230"
-        preserveAspectRatio="xMidYMax slice"
-        aria-hidden="true"
-      >
-        <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#0d4b46" stop-opacity="0" />
-            <stop offset="1" stop-color="#f0a33a" stop-opacity=".55" />
-          </linearGradient>
-          <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#f2b632" />
-            <stop offset="1" stop-color="#b66b10" />
-          </linearGradient>
-          <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#e58a3a" />
-            <stop offset="1" stop-color="#0a3834" />
-          </linearGradient>
-        </defs>
-        <rect width="1200" height="170" fill="url(#sky)" />
-        <circle cx="880" cy="120" r="46" fill="#ffd27a" />
-        <g fill="#0a3431" opacity=".75">
-          <rect x="40" y="70" width="40" height="100" />
-          <rect x="90" y="40" width="28" height="130" />
-          <rect x="128" y="90" width="50" height="80" />
-          <rect x="960" y="50" width="36" height="120" />
-          <rect x="1004" y="80" width="54" height="90" />
-          <rect x="1066" y="20" width="30" height="150" />
-          <rect x="1104" y="96" width="70" height="74" />
-          <path d="M1076 20 l5-18 5 18z" />
-        </g>
-        <g>
-          <path
-            d="M520 170 C520 120 540 100 548 40 L552 12 L556 40 C564 100 584 120 584 170Z"
-            fill="url(#wat)"
-          />
-          <path
-            d="M470 170 C472 140 486 128 492 96 L495 78 L498 96 C504 128 518 140 520 170Z"
-            fill="url(#wat)"
-            opacity=".9"
-          />
-          <path
-            d="M584 170 C586 140 600 128 606 96 L609 78 L612 96 C618 128 632 140 634 170Z"
-            fill="url(#wat)"
-            opacity=".9"
-          />
-          <path
-            d="M520 170 C520 120 540 100 548 40 L552 12 L552 170Z"
-            fill="#fff"
-            opacity=".18"
-          />
-          <rect x="455" y="164" width="195" height="8" fill="#8a4f0c" />
-        </g>
-        <rect y="170" width="1200" height="60" fill="url(#water)" />
-        <g
-          stroke="#ffd27a"
-          stroke-width="3"
-          stroke-linecap="round"
-          opacity=".7"
-        >
-          <path d="M840 184h80M860 198h40M820 212h120" />
-          <path d="M500 186h100M520 202h60" opacity=".6" />
-        </g>
-        <g transform="translate(250 178)">
-          <path d="M0 8 Q60 22 130 6 L124 0 Q60 10 4 0Z" fill="#d2386c" />
-          <rect x="40" y="-8" width="40" height="10" rx="3" fill="#f4efe2" />
-        </g>
-      </svg>
-    </header>
-
-    <style>
-      .days {
-        position: relative;
-        background: var(--bg);
-        border-bottom: 1px solid var(--line);
-        z-index: 5;
-      }
-      @media (min-width: 900px) {
-        .days {
-          position: sticky;
-          top: 0;
-        }
-      }
-      .days .row {
-        display: flex;
-        gap: 8px;
-        padding: 12px max(5vw, 16px);
-      }
-      .tk {
-        display: block;
-        text-decoration: none;
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 6px 12px 7px;
-        min-width: 76px;
-        text-align: center;
-        position: relative;
-      }
-      .tk::after {
-        content: "";
-        position: absolute;
-        left: -1px;
-        right: -1px;
-        top: 50%;
-        border-top: 1px dashed var(--line);
-      }
-      .tk .d {
-        display: block;
-        font-weight: 900;
-        font-size: 17px;
-        line-height: 1.2;
-      }
-      .tk .w {
-        display: block;
-        font-size: 13px;
-        color: var(--mute);
-        margin-top: 5px;
-      }
-      .tk:hover,
-      .tk:focus-visible {
-        border-color: var(--gold);
-        outline: none;
-      }
-      .tk.on {
-        background: var(--gold);
-        border-color: var(--gold);
-        color: #1c1405;
-      }
-      .tk.on .w {
-        color: #3d2b06;
-      }
-    </style>
-    <nav class="days" aria-label="日期">
-      <div class="row scroll" id="tks"></div>
-    </nav>
-
-    <style>
-      .over {
-        background: var(--bg);
-      }
-      .over h2,
-      .day h2,
-      .extra h2 {
-        font-size: clamp(26px, 3.4vw, 34px);
-        font-weight: 900;
-      }
-      .over p.lead {
-        color: var(--mute);
-        margin: 8px 0 22px;
-      }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 15px;
-      }
-      th,
-      td {
-        text-align: left;
-        vertical-align: top;
-        padding: 12px 10px;
-        border-bottom: 1px solid var(--line);
-      }
-      th {
-        font-size: 13px;
-        color: var(--mute);
-        font-weight: 500;
-      }
-      td:first-child {
-        white-space: nowrap;
-        font-weight: 700;
-        width: 7.5em;
-      }
-      tr.alt td:first-child {
-        color: var(--pink);
-      }
-      @media (max-width: 600px) {
-        table {
-          font-size: 14px;
-        }
-        .stack thead {
-          display: none;
-        }
-        .stack tr {
-          display: grid;
-          padding-block: 10px;
-          border-bottom: 1px solid var(--line);
-        }
-        .stack td {
-          display: flow-root;
-          border: 0;
-          padding: 3px 0;
-          padding-inline-start: 5em;
-          text-align: start;
-          width: auto;
-        }
-        .stack td::before {
-          content: attr(data-l);
-          float: inline-start;
-          width: 4.5em;
-          margin-inline-start: -5em;
-          color: var(--mute);
-          font-weight: 400;
-          font-size: 13px;
-        }
-      }
-    </style>
-    <section class="band over" id="overview">
-      <div class="wrap">
-        <h2>每日行程總覽</h2>
-        <p class="lead">
-          點日期跳到當天的詳細安排。粉紅色日期＝住 karaarom（Thong Lo）。
-        </p>
-        <table class="stack">
-          <thead>
-            <tr>
-              <th>日期</th>
-              <th>行程</th>
-            </tr>
-          </thead>
-          <tbody id="ovr"></tbody>
-        </table>
-        <div class="notes">
-          <h3>隨時可買（不排進行程）</h3>
-          <ul>
-            <li>
-              <b>Mae Varee 芒果糯米飯（แม่วารี）</b>：1 Thong Lo Rd，BTS Thong
-              Lo 3 號出口走 1 分，離 karaarom 很近
-            </li>
-            <li>
-              每天 6:00–22:00；只能外帶，買回飯店吃（糯米飯買完一小時內最好吃）
-            </li>
-            <li>
-              住 karaarom（12/30–1/4）每天進出 BTS Thong Lo 都會經過，想吃再買
-            </li>
-          </ul>
-        </div>
+      <div class="fact">
+        <h3>住宿 1｜12/25–12/30（5 晚）</h3>
+        <div class="big">Sachas Hotel UNO Asoke</div>
+        <ul><li>Sukhumvit Soi 19，近 BTS Asok／MRT Sukhumvit</li><li>入住 14:00 起，退房 12:00 前</li></ul>
       </div>
-    </section>
-
-    <style>
-      .day {
-        border-top: 1px solid var(--line);
-      }
-      .day .wrap {
-        display: grid;
-        grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
-        gap: clamp(20px, 4vw, 56px);
-      }
-      @media (max-width: 760px) {
-        .day .wrap {
-          grid-template-columns: minmax(0, 1fr);
-        }
-      }
-      .dhead .n {
-        font-size: 52px;
-        font-weight: 900;
-        line-height: 1;
-        color: var(--gold);
-      }
-      .dhead .wk {
-        font-size: 15px;
-        color: var(--mute);
-        margin: 6px 0 12px;
-      }
-      .dhead h2 {
-        font-size: 24px;
-      }
-      .stay {
-        display: inline-block;
-        margin-top: 14px;
-        font-size: 13px;
-        padding: 3px 10px;
-        border-radius: 99px;
-        background: var(--teal);
-        color: #f4efe2;
-      }
-      .stay.k {
-        background: var(--pink);
-        color: #fff;
-      }
-      .sch {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-      }
-      .sch li {
-        display: grid;
-        grid-template-columns: 6.6em minmax(0, 1fr);
-        gap: 14px;
-        padding: 10px 0;
-        border-bottom: 1px dashed var(--line);
-      }
-      .sch .t {
-        font-weight: 900;
-        font-size: 17px;
-        white-space: nowrap;
-        color: var(--teal);
-        font-variant-numeric: tabular-nums;
-      }
-      :root[data-theme="dark"] .sch .t {
-        color: var(--gold);
-      }
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) .sch .t {
-          color: var(--gold);
-        }
-      }
-      .sch .x {
-        font-size: 16px;
-      }
-      .sch .x small {
-        display: block;
-        color: var(--mute);
-        font-size: 14px;
-        margin-top: 2px;
-      }
-      .key .t,
-      .key .x > b:first-child {
-        color: var(--pink) !important;
-      }
-      .notes {
-        margin-top: 18px;
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-left: 4px solid var(--gold);
-        border-radius: 10px;
-        padding: 14px 18px;
-      }
-      .notes h3 {
-        font-size: 14px;
-        color: var(--mute);
-        font-weight: 500;
-        margin-bottom: 6px;
-      }
-      .notes ul {
-        margin: 0;
-        padding-left: 1.15em;
-        font-size: 15px;
-      }
-      .notes li + li {
-        margin-top: 4px;
-      }
-      .info {
-        margin: 0 0 14px;
-        padding-left: 1.15em;
-        font-size: 15px;
-      }
-      .info li + li {
-        margin-top: 3px;
-      }
-      @media (max-width: 600px) {
-        .sch li {
-          grid-template-columns: 5.4em minmax(0, 1fr);
-          gap: 10px;
-        }
-        .sch .t {
-          font-size: 15px;
-        }
-        .dhead .n {
-          font-size: 42px;
-        }
-      }
-    </style>
-    <main id="days"></main>
-
-    <style>
-      .extra {
-        background: var(--teal);
-        color: #f4efe2;
-      }
-      .extra .wrap {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-        gap: clamp(24px, 4vw, 56px);
-      }
-      .extra h2 {
-        color: #fff;
-        margin-bottom: 14px;
-      }
-      .extra ul {
-        margin: 0;
-        padding-left: 1.15em;
-        color: #dbe8e3;
-      }
-      .extra li + li {
-        margin-top: 7px;
-      }
-      .extra b {
-        color: #f2c96a;
-      }
-      .extra a {
-        color: #ffd27a;
-      }
-      footer {
-        padding: 22px max(5vw, 16px);
-        font-size: 13px;
-        color: var(--mute);
-        text-align: center;
-      }
-    </style>
-    <section class="band extra" id="tips">
-      <div class="wrap">
-        <div>
-          <h2>跑步</h2>
-          <ul>
-            <li>早上 5:30–6:30 最好，8 點後太熱</li>
-            <li>
-              <b>Benjakitti 森林公園</b>（離 Sachas 最近）：環湖約 2
-              公里，有距離標示和飲水機；另有約 2.8 公里跑道、5.8 公里自然步道
-            </li>
-            <li>
-              <b>Lumphini 公園</b>：一圈 2.5 公里，04:30–22:00；Sala Daeng
-              入口有置物櫃（自備鎖）、淋浴（10 泰銖）
-            </li>
-            <li>
-              長距離：Lumphini → Green Mile 高架步道 → Benjakitti 繞湖＋森林步道
-              → 原路回，約 8–10 公里不用過馬路
-            </li>
-            <li>
-              <b>Benchasiri 公園</b>（離 karaarom 最近，BTS Phrom Phong 6
-              號出口）：環湖約 700 公尺
-            </li>
-            <li>可以跑的早上：12/26、1/3、1/4</li>
-            <li>
-              參考：<a href="https://rundida.com/guide/running-in-bangkok/"
-                >曼谷跑步路線指南</a
-              >
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h2>注意事項</h2>
-          <ul>
-            <li>
-              大皇宮 8:30–16:30，最晚 15:30 買票，外國人約 500
-              泰銖；須遮肩遮膝；門口說「今天關門」的多半是騙子
-            </li>
-            <li>
-              美功鐵道市場火車進站約 8:30、11:10、14:30、17:40（當天再確認）
-            </li>
-            <li>安帕瓦水上市場只有週五到週日開</li>
-            <li>
-              AantArm Cafe：11:30–15:00，週二、週三公休；約 10:00
-              開始發號碼牌，約 8 個座位；電話 081-831-7630
-            </li>
-            <li>中國城很多攤販週一休息</li>
-            <li>Dib Bangkok 美術館週三公休，排在 1/4（一）</li>
-            <li>很多攤販只收現金，泰銖多備一點；擁擠的地方包包背前面</li>
-          </ul>
-        </div>
+      <div class="fact">
+        <h3>住宿 2｜12/30–1/5（6 晚）</h3>
+        <div class="big">karaarom hotel</div>
+        <ul><li>Sukhumvit Soi 36，近 BTS Thong Lo</li><li>入住 15:00 起；押金 THB 2,000 現金，退房退還</li><li>飯店不提供網路 → eSIM／SIM 流量買多一點</li><li>1/4 晚上房間還在，22:30 退房已確認</li></ul>
       </div>
-    </section>
-    <footer>最後更新 2026/12/8 · 行程仍可能調整</footer>
+    </div>
+  </div>
+  <svg class="river" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d4b46" stop-opacity="0"/><stop offset="1" stop-color="#f0a33a" stop-opacity=".55"/></linearGradient>
+      <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2b632"/><stop offset="1" stop-color="#b66b10"/></linearGradient>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e58a3a"/><stop offset="1" stop-color="#0a3834"/></linearGradient>
+    </defs>
+    <rect width="1200" height="170" fill="url(#sky)"/>
+    <circle cx="880" cy="120" r="46" fill="#ffd27a"/>
+    <g fill="#0a3431" opacity=".75">
+      <rect x="40" y="70" width="40" height="100"/><rect x="90" y="40" width="28" height="130"/><rect x="128" y="90" width="50" height="80"/>
+      <rect x="960" y="50" width="36" height="120"/><rect x="1004" y="80" width="54" height="90"/><rect x="1066" y="20" width="30" height="150"/><rect x="1104" y="96" width="70" height="74"/>
+      <path d="M1076 20 l5-18 5 18z"/>
+    </g>
+    <g>
+      <path d="M520 170 C520 120 540 100 548 40 L552 12 L556 40 C564 100 584 120 584 170Z" fill="url(#wat)"/>
+      <path d="M470 170 C472 140 486 128 492 96 L495 78 L498 96 C504 128 518 140 520 170Z" fill="url(#wat)" opacity=".9"/>
+      <path d="M584 170 C586 140 600 128 606 96 L609 78 L612 96 C618 128 632 140 634 170Z" fill="url(#wat)" opacity=".9"/>
+      <path d="M520 170 C520 120 540 100 548 40 L552 12 L552 170Z" fill="#fff" opacity=".18"/>
+      <rect x="455" y="164" width="195" height="8" fill="#8a4f0c"/>
+    </g>
+    <rect y="170" width="1200" height="60" fill="url(#water)"/>
+    <g stroke="#ffd27a" stroke-width="3" stroke-linecap="round" opacity=".7">
+      <path d="M840 184h80M860 198h40M820 212h120"/><path d="M500 186h100M520 202h60" opacity=".6"/>
+    </g>
+    <g transform="translate(250 178)"><path d="M0 8 Q60 22 130 6 L124 0 Q60 10 4 0Z" fill="#d2386c"/><rect x="40" y="-8" width="40" height="10" rx="3" fill="#f4efe2"/></g>
+  </svg>
+</header>
 
-    <script>
-      {
-        const D = [
-          {
-            id: "d1225",
-            d: "12/25",
-            w: "週五",
-            t: "抵達曼谷",
-            s: "S",
-            o: "10:50 前到桃園機場第一航廈 → 13:50（台灣時間）CI 835 起飛 → 16:45（泰國時間）落地 BKK → 機場捷運 → 19:00 入住 → Terminal 21 晚餐（太晚改吃 Gigi Eatery）→ 腳底按摩",
-            info: [
-              "中華航空 <b>CI 835</b>（A321neo，直飛）：13:50 桃園第一航廈（台灣時間）→ 16:45 曼谷蘇凡納布（泰國時間），飛行 3h55m",
-              "可在中華航空「管理行程」先線上報到、選位",
-            ],
-            i: [
-              [
-                "10:50",
-                "到桃園機場第一航廈，中華航空櫃台報到、託運",
-                "起飛前 3 小時到（台灣時間）",
-              ],
-              ["13:50", "CI 835 起飛", "台灣時間；飛行 3h55m"],
-              [
-                "16:45",
-                "落地 BKK（泰國時間），入境＋領行李約 1 小時",
-                "機場辦 SIM、換少量泰銖",
-              ],
-              [
-                "18:00",
-                "B1 搭機場捷運",
-                "尖峰約每 10 分一班；出發前看 Airport Rail Link 官方 Facebook 有無故障，故障就改搭 Grab",
-              ],
-              [
-                "",
-                "Makkasan 站下車 → 有頂高架步道（約 5–8 分）到 MRT Phetchaburi",
-                "MRT 另外買票，坐 1 站到 Sukhumvit，走 5 分鐘到飯店",
-              ],
-              ["19:00", "入住 Sachas Hotel UNO Asoke", ""],
-              ["19:30", "Terminal 21 頂樓 Pier 21 美食街", ""],
-              ["21:00", "腳底按摩，早睡", ""],
-            ],
-            n: [
-              "晚餐備案：19:30 前還沒辦好入住，就改吃 <b>Gigi Eatery Asoke</b>（飯店旁走路 1–2 分，7:00–24:00，地中海／義式，價位中高）",
-              "聖誕夜可能客滿，可先訂位：+66 61 995 6060",
-            ],
-          },
-          {
-            id: "d1226",
-            d: "12/26",
-            w: "週六",
-            t: "Fran's 早午餐＋恰圖恰＋紅樓＋Liabduan 夜市",
-            s: "S",
-            o: "10:00 Fran's Sathorn 早午餐 → 12:00–15:30 恰圖恰週末市集 → 15:30–17:30 紅樓（Red Building Vintage）→ MRT 回 Asok 放戰利品、休息 → 18:45 再出門，Liabduan Danneramit 夜市晚餐 → 21:45 回飯店",
-            i: [
-              [
-                "9:35",
-                "出門：MRT Sukhumvit 搭藍線到 Lumphini（2 站，約 5 分），出站走約 5 分",
-                "",
-              ],
-              [
-                "10:00–11:15",
-                "Fran's Sathorn 早午餐（Fran's – Brunch & Greens）",
-                "58 Soi Ngam Duphli（Sathorn Soi 1 口）；溫室造型老房子＋花園，有冷氣座位，8:00 開門；週六人多，建議先打電話訂位 092-131-0786",
-              ],
-              [
-                "11:15",
-                "MRT Lumphini 搭藍線直達 Kamphaeng Phet（不用轉車，約 30 分）",
-                "出站就是市集，紅樓也在這站附近；Chatuchak Park 站是前一站，要穿過公園走比較遠",
-              ],
-              [
-                "12:00–15:30",
-                "恰圖恰週末市集（免門票）",
-                "先在 1 號門旁服務中心拿地圖，約好走散時的集合點；吃過早午餐，市集裡吃小吃就好；中午最熱，熱的時候躲到 JJ Mall 或 Mixt Chatuchak 吹冷氣",
-              ],
-              [
-                "15:30–17:30",
-                "紅樓 Red Building Vintage Chatuchak（ตึกแดง）",
-                "在恰圖恰對面、Kamphaeng Phet 2 路上；有冷氣，古著、二手名牌、球鞋、收藏品、家飾；週五到日 10:00–21:00；可以殺價但不要壓太多",
-              ],
-              [
-                "17:30",
-                "MRT 藍線直達 Sukhumvit（約 20 分）→ 約 18:00 回飯店放戰利品、休息",
-                "Kamphaeng Phet 或 Chatuchak Park 站上車",
-              ],
-              [
-                "18:45",
-                "再出門：MRT Sukhumvit 搭藍線直達 Phahon Yothin（約 25 分，不用轉車）",
-                "夜市在 BTS Ha Yaek Lat Phrao／MRT Phahon Yothin 一帶，出站用 Google 地圖導航走過去，太遠就搭 Grab",
-              ],
-              [
-                "19:15–21:15",
-                "Liabduan Danneramit 夜市（ตลาดเลียบด่วน ดันเนรมิต）",
-                "泰國第一座遊樂園 Dan Neramit（1976 年開幕）舊址，入口有城堡可以拍照；每天 16:00–24:00；路邊小吃、衣服飾品、現場表演、便宜的遊樂設施；晚餐在夜市吃",
-              ],
-              [
-                "21:15",
-                "MRT Phahon Yothin → Sukhumvit，約 21:45 回飯店 → 按摩、早睡",
-                "隔天 8:20 要出門跟團",
-              ],
-            ],
-            n: [
-              "備案：逛完恰圖恰太累就不去夜市，改在 Asok 一帶吃晚餐（Terminal 21 頂樓 Pier 21 美食街）、按摩；夜市可改到 12/30 晚上",
-              "現金多帶一點，很多攤只收現金；帶可摺大購物袋、小風扇、水",
-              "殺價要客氣，買多件比較好談",
-            ],
-          },
-          {
-            id: "d1227",
-            d: "12/27",
-            w: "週日",
-            t: "安帕瓦水上市場＋美功鐵道＋螢火蟲",
-            s: "S",
-            o: "8:20 出門 → 9:00 Central World 集合，Klook 安帕瓦＋美功鐵道＋螢火蟲團 → 21:00 回到 Central World → 回飯店",
-            info: [
-              "Klook「安帕瓦水上市場、美功鐵路、AK Go 螢火蟲之旅」湊團，2 人",
-              "已含：火車票、拉瑪二世公園門票、長尾船、椰子凍、瓶裝水；<b>不含午餐、晚餐、小費（帶現金）</b>",
-            ],
-            i: [
-              ["7:30", "飯店附近吃早餐", "Gigi Eatery 7:00 開，或 7-Eleven"],
-              [
-                "8:20",
-                "BTS Asok → Chit Lom（2 站），走空橋到 Central World",
-                "",
-              ],
-              [
-                "8:50",
-                "Central World 獨家貴賓室 G 樓集合",
-                "門牌標示「Central World Station」，找拿 Klook 標誌的導遊；要提前 10 分鐘到，遲到不退款",
-              ],
-              ["9:00", "出發", ""],
-              ["11:00", "沙沒頌堪賴艾站搭火車到美功鐵道市場", "火車票已含"],
-              ["12:30", "午餐：Daeng Seafood（40 多年老店，海鮮）", "自費"],
-              ["14:30", "邦功寺（樹中廟）", "被榕樹根包住的佛堂"],
-              [
-                "15:30",
-                "拉瑪二世國王紀念公園",
-                "門票已含；博物館、泰式傳統房屋、文化表演",
-              ],
-              ["16:30", "安帕瓦水上市場逛街、晚餐", "晚餐自費"],
-              ["18:30", "搭長尾船看螢火蟲", "船票已含"],
-              ["19:30", "搭車回曼谷", ""],
-              [
-                "21:00",
-                "抵達 Central World 解散 → BTS Chit Lom → Asok 回飯店",
-                "約 21:30 回到飯店",
-              ],
-            ],
-            n: [
-              "小巴沒有行李空間，只帶隨身小包",
-              "帶現金（午餐、晚餐、小費）、防曬、太陽眼鏡、帽子",
-              "要搭船、搭火車，不要穿短裙、高跟鞋；邦功寺要遮肩遮膝，建議穿長褲",
-              "最少 6 人成團，人數不足會通知改期或全額退款",
-              "<b>12/26 00:00 前可免費取消</b>",
-              "供應商 AK GO：電話／WhatsApp +66 97-117-6137（8:00–17:00，中英文）、LINE @akgotour",
-            ],
-          },
-          {
-            id: "d1228",
-            d: "12/28",
-            w: "週一",
-            t: "寺廟團＋Copper 吃到飽＋Central World",
-            s: "S",
-            o: "10:00 Siam Paragon 1 號門集合，Klook 寺廟團（大皇宮＋玉佛寺＋鄭王廟，門票已含）→ 14:30 ICONSIAM 解散 → 16:30 Copper Beyond Buffet → 18:30 逛 Central World → 20:30 回飯店",
-            info: [
-              "Klook 寺廟團湊團半日遊：<b>大皇宮＋玉佛寺＋鄭王廟</b>（不含臥佛寺），2 人",
-              "<b>門票已含</b>（大皇宮 500、鄭王廟 200 泰銖）；含飲用水、乾毛巾；<b>不含餐</b>",
-              "中午後不回飯店，衣服要同時適合寺廟和餐廳",
-            ],
-            i: [
-              [
-                "8:30",
-                "飯店附近吃紮實的早餐",
-                "團不含餐，中間沒有午餐時間，可以帶點小零食",
-              ],
-              [
-                "9:20",
-                "BTS Asok 搭淺綠線到 Siam（4 站，約 10 分），直通 Siam Paragon",
-                "",
-              ],
-              [
-                "9:45",
-                "Siam Paragon <b>1 號門</b>集合",
-                "找穿藍色襯衫、有 TTD Global 標誌的工作人員；要提前 15 分鐘到，遲到不退款",
-              ],
-              ["10:00", "出發", ""],
-              ["10:45", "大皇宮＋玉佛寺導覽", ""],
-              ["13:00", "搭渡船過昭披耶河", ""],
-              ["13:15", "鄭王廟導覽", ""],
-              [
-                "14:30",
-                "搭渡輪到 ICONSIAM 解散，直接走：免費接駁船到 Sathorn 碼頭 → BTS Saphan Taksin → Siam 轉車 → Chit Lom",
-                "約 30–45 分；備案直接 Grab 到 Gaysorn Amarin。ICONSIAM 改到 12/29 再逛",
-              ],
-              [
-                "15:15",
-                "Gaysorn Amarin／Central World 吹冷氣、休息",
-                "吃一點小點心就好，留胃給吃到飽",
-              ],
-              [
-                "16:30",
-                "Copper Beyond Buffet（Gaysorn Amarin 3 樓）",
-                "用餐約 2 小時，提早 10 分鐘到",
-              ],
-              [
-                "18:30–20:30",
-                "逛 Central World",
-                "Brooo、DOWNTOWN Bangkok、Sundalo（泰國香水品牌）；也是曼谷雙年展展場之一；附近 Central Embassy 有聖誕裝飾",
-              ],
-              ["20:30", "BTS Chit Lom → Asok 回飯店", "隔天 7:00 接送，早點睡"],
-            ],
-            n: [
-              "服裝規定很嚴：上衣要有袖、遮住肩膀和肚子，下身穿寬鬆長褲或及踝長裙；<b>不能穿</b>無袖、露臍、透明衣物、短褲、迷你裙、破洞褲、緊身褲或貼身長褲、運動服、睡衣，也不能用披肩或圍巾遮肩",
-              "大皇宮、寺廟要脫鞋，穿好穿脫的鞋",
-              "不能帶行李和大背包，背小包就好",
-              "帶防曬、帽子或傘、扇子、濕紙巾",
-              "<b>12/27 00:00 前可免費取消</b>；供應商 TTD Global：+66-2114-8844",
-              "大皇宮偶爾臨時關閉，12/27 晚上看 Klook 通知；真的關閉可以跟 12/30 對調",
-            ],
-          },
-          {
-            id: "d1229",
-            d: "12/29",
-            w: "週二",
-            t: "曼谷大象公園＋ICONSIAM",
-            s: "S",
-            o: "7:00 飯店接送，大象照護（上午場）→ 13:00–14:00 回飯店 → 下午到晚上逛 ICONSIAM → 回飯店按摩、整理行李",
-            info: [
-              "Klook「曼谷大象公園大象照護體驗」湊團半日遊（含接送），2 人",
-              "不騎乘、無表演；含門票、飯店接送、自助午餐、毛巾、浴室、活動上衣",
-              "地點：Bangkok Elephant Park（Nong Chok，曼谷東邊郊區，車程約 1.5 小時）",
-              "內容：餵大象、洗澡和泥巴浴、做泰式草藥鼻通、泰式餐點；有更衣、淋浴設施",
-            ],
-            i: [
-              [
-                "6:30",
-                "起床，簡單吃早餐",
-                "7-Eleven 或前一晚先買麵包；園區有自助午餐",
-              ],
-              [
-                "6:50",
-                "Sachas Hotel 大廳等接送，7:00 出發",
-                "共乘接送，實際時間可能提早或延後；確切時間和司機資訊會在前一晚（12/28）email 通知，記得看垃圾郵件匣",
-              ],
-              [
-                "8:30",
-                "抵達園區報到（現場填保險表，要護照資料）→ 換衣服 → 準備大象食物、餵食、散步、泥巴浴 → 自助午餐 → 做草藥鼻通",
-                "",
-              ],
-              ["12:00", "回程接送，約 13:00–14:00 回到飯店", "洗澡、休息"],
-              [
-                "15:30",
-                "出發去 ICONSIAM",
-                "BTS Asok → Siam 轉深綠線 → Saphan Taksin，下樓到 Sathorn 碼頭搭 ICONSIAM 免費接駁船（約 45 分）；累的話直接 Grab",
-              ],
-              [
-                "16:30–20:00",
-                "逛 ICONSIAM",
-                "G 樓 SookSiam 室內水上市場吃晚餐；河邊看夕陽和夜景",
-              ],
-              [
-                "20:00",
-                "回飯店 → 按摩、整理行李",
-                "Grab 約 30–40 分，或原路搭船＋BTS；隔天換飯店",
-              ],
-            ],
-            n: [
-              "帶：替換衣物、泳裝、涼鞋（園區不提供涼鞋、防水靴）、防曬、太陽眼鏡、帽子、防蚊液、手機防水袋；毛巾、浴室、上衣園區有",
-              "護照資料先備好，報到時填保險表",
-              "<b>12/28 07:00 前可免費取消</b>",
-              "12/28 晚上一定要看 email 的接送時間；供應商 Neptune：+66-63-102-8788",
-            ],
-          },
-          {
-            id: "d1230",
-            d: "12/30",
-            w: "週三",
-            t: "換飯店＋象神博物館＋Asiatique",
-            s: "K",
-            o: "早上退房、行李寄放 karaarom → 象神博物館 → 15:00 後入住休息 → 晚上 Asiatique",
-            i: [
-              [
-                "10:30",
-                "Sachas 退房 → Grab 到 karaarom（約 10–15 分），先寄放行李",
-                "",
-              ],
-              [
-                "11:15",
-                "BTS Thong Lo 搭淺綠線到 Chang Erawan（約 30 分），出站走 5 分",
-                "",
-              ],
-              [
-                "12:00–14:00",
-                "象神博物館",
-                "9:00–18:00，最晚 17:00 入場；只買單館票（不要買跟暹羅古城的聯票）；穿遮肩遮膝的衣服",
-              ],
-              [
-                "15:00",
-                "BTS 回 Thong Lo，入住 karaarom",
-                "付 THB 2,000 現金押金；休息、洗澡",
-              ],
-              [
-                "17:30",
-                "出發去 Asiatique",
-                "BTS Thong Lo → Saphan Taksin（Siam 轉車）→ Sathorn 碼頭搭免費接駁船",
-              ],
-              ["18:30–21:30", "Asiatique 逛街、晚餐、坐摩天輪看河景夜景", ""],
-              ["21:30", "Grab 回 Thong Lo（約 25–35 分）", ""],
-            ],
-            n: [],
-          },
-          {
-            id: "d1231",
-            d: "12/31",
-            w: "週四",
-            t: "Talat Phlu＋Ari＋河岸跨年",
-            s: "K",
-            o: "9:30–9:45 到 AantArm Cafe 排隊（10:00 發號碼牌）→ 逛 Talat Phlu → 11:30 AantArm 用餐 → 下午 Ari 逛咖啡店、巷弄、晚餐 → 晚上河岸跨年（ICONSIAM 一帶，人極多）",
-            i: [
-              [
-                "8:45",
-                "出門：BTS Thong Lo → Siam 轉深綠線 → Talat Phlu 站",
-                "約 40–45 分；出站用 Google 地圖導航走到 AantArm Cafe",
-              ],
-              [
-                "9:30–9:45",
-                "到 AantArm Cafe 排隊",
-                "10:00 開始發號碼牌，只有約 8 個座位，要早點到",
-              ],
-              [
-                "10:00–11:30",
-                "拿到號碼牌後逛 Talat Phlu 市場、散步",
-                "早上市場最熱鬧，可以邊逛邊吃點小東西",
-              ],
-              ["11:30", "AantArm Cafe 用餐", "11:30–15:00"],
-              ["14:00", "BTS Talat Phlu → Siam 轉淺綠線 → Ari", "約 45 分"],
-              [
-                "15:00–18:00",
-                "Ari 巷弄散步、喝咖啡",
-                "NANA Coffee Roasters Ari（Ari Soi 4）、Landhaus Bakery（Ari Soi 1）；很多店 17:00–18:00 就關，跨年夜可能更早",
-              ],
-              [
-                "18:00",
-                "Ari 晚餐",
-                "Phahonyothin Soi 7 路邊攤，或 Ong Tong Khao Soi（泰北咖哩麵）",
-              ],
-              [
-                "19:30",
-                "出發去河岸跨年",
-                "BTS Ari → Siam 轉深綠線 → Saphan Taksin，再搭船；跨年夜人極多，早點出發",
-              ],
-              [
-                "晚上",
-                "河岸跨年（ICONSIAM 一帶）",
-                "人極多，約好走散集合點；結束後 Grab 很難叫，先走一段再叫",
-              ],
-            ],
-            n: [],
-          },
-          {
-            id: "d0101",
-            d: "1/1",
-            w: "週五",
-            t: "中國城、嵩越路",
-            s: "K",
-            o: "睡飽 → 12:00 出門，MRT 直達中國城：午餐 → 龍蓮寺、三聘巷、Song Wat 路（Wanjai House 芒果糯米飯）、Talat Noi、金佛寺、嵩越路 → 晚上到倫披尼公園西南角晃晃、Silom 一帶晚餐 → 回 Thong Lo",
-            i: [
-              [
-                "12:00",
-                "出門：BTS Thong Lo → Asok，轉 MRT Sukhumvit 搭藍線直達 Wat Mangkon（約 40 分）",
-                "前一晚跨年，睡飽再出門",
-              ],
-              [
-                "12:45–15:00",
-                "午餐 → 龍蓮寺 → 三聘巷 → Song Wat 路",
-                "出 Wat Mangkon 站先在附近吃午餐（小吃、粿條），龍蓮寺就在站旁；往南走進三聘巷（批發小巷，飾品、文具、雜貨），再往河邊走到 Song Wat 路（老倉庫、香料行、壁畫）。<b>Wanjai House</b> 芒果糯米飯在 1190 Song Wat Rd，約 10:00–19:00",
-              ],
-              [
-                "15:00–17:00",
-                "Talat Noi → 金佛寺 → 嵩越路",
-                "沿 Song Wat 路往東南走到 Talat Noi 老街（老房子、壁畫、河邊咖啡店，可以坐下休息）；再往北走到中國城牌樓旁的金佛寺（約 17:00 關門，晚了就看外觀）；從牌樓往嵩越路走一小段，看金飾店、中藥行、老店",
-              ],
-              [
-                "17:00",
-                "MRT Hua Lamphong 搭藍線到 Si Lom（2 站，約 5 分）",
-                "金佛寺旁就是 Hua Lamphong 站，不用走回 Wat Mangkon；Si Lom 站 1 號出口出來，過馬路就是公園",
-              ],
-              [
-                "17:30–20:00",
-                "倫披尼公園西南角晃晃",
-                "Rama IV 路和 Ratchadamri 路口的入口，拉瑪六世銅像後面的廣場；公園 22:00 關；晚餐在公園旁的 Silom／Sala Daeng 一帶吃",
-              ],
-              [
-                "20:00",
-                "MRT Si Lom → Sukhumvit → 轉 BTS 回 Thong Lo（約 30 分）",
-                "前一晚跨年，早點回去休息",
-              ],
-            ],
-            n: [
-              "元旦部分老店可能休息（Wanjai 也是），出發前在 Google 地圖確認；太多店沒開可以跟 1/2 對調，但 1/2 的 Northeast 週日公休，對調前先看日期",
-              "嵩越路人多，包包背前面",
-            ],
-          },
-          {
-            id: "d0102",
-            d: "1/2",
-            w: "週六",
-            t: "Northeast 午餐＋Siam 一日＋朱拉隆功夜市",
-            s: "K",
-            o: "Northeast（Rama IV 路）午餐 → Runtitude SHOP → 逛 MBK Center、DON DON DONKI → Siam 一帶逛街 → 朱拉隆功夜市",
-            i: [
-              [
-                "11:15",
-                "出門：BTS Thong Lo → Asok，轉 MRT 藍線到 Silom（約 30 分）",
-                "出站走約 8 分",
-              ],
-              [
-                "11:45–12:45",
-                "Northeast 午餐",
-                "1010, 12-15 Rama IV Rd；週一到週六 11:00–21:00，<b>週日公休</b>；招牌咖哩炒蟹（Poo Pad Pong Curry）、泰式炸物、炒飯；平日是附近上班族的午餐店，週六人比較少",
-              ],
-              ["12:45", "Grab 到 National Stadium（約 15 分）", ""],
-              [
-                "13:15",
-                "Runtitude SHOP, BKK（跑步用品）",
-                "國家體育場園區內 Shop 5，12:30–21:00（假日可能不同）",
-              ],
-              [
-                "14:00–15:00",
-                "逛 MBK Center、DON DON DONKI MBK",
-                "買零食、伴手禮",
-              ],
-              [
-                "15:00–18:00",
-                "Siam Square／Siam Center／Siam Discovery／Siam Paragon",
-                "FRANK.、Absolute Siam Store、LOFT EYES、Calm outdoors、Daddy and the Muscle Academy；18:00 從 Siam 走到夜市約 15–20 分，或 Grab 約 10 分",
-              ],
-              [
-                "18:30–21:00",
-                "朱拉隆功夜市（Banthat Thong 路）",
-                "<b>Jeh O Chula</b>（必比登，Tom Yum Mama，16:30–24:00）排隊 1–2 小時，一到先登記拿號碼；另有 Nueng Nom Nua 牛奶吐司、Mae Duan 冰品、炸魚丸、金浦魚粥",
-              ],
-              ["21:00", "Grab 回 Thong Lo（約 20–30 分）", ""],
-            ],
-            n: [
-              "新年連假後第一天，部分小店可能還在休假；商場、MBK Center 一般照常營業",
-              "Northeast 沒開的話，改回原本的 MBK Center 美食街午餐（12:00 出門直接到 National Stadium）",
-            ],
-          },
-          {
-            id: "d0103",
-            d: "1/3",
-            w: "週日",
-            t: "王朗市場＋Phra Arthit＋Thipsamai＋考山路",
-            s: "K",
-            o: "早上坐船到王朗市場（Wang Lang Market）逛、吃午餐 → Phra Arthit 咖啡、按摩 → 傍晚河邊看夕陽 → Thipsamai 鬼門炒河粉晚餐 → Rambuttri 路、考山路",
-            i: [
-              [
-                "10:30",
-                "BTS Thong Lo → Saphan Taksin，下樓就是 Sathorn 碼頭",
-                "約 35 分，Siam 轉車",
-              ],
-              [
-                "",
-                "搭昭披耶河橘旗快船到 Wang Lang／Prannok 碼頭（N10），約 25 分",
-                "16 泰銖；沿河看鄭王廟、大皇宮外觀",
-              ],
-              [
-                "11:30–13:30",
-                "王朗市場 Wang Lang Market（ตลาดวังหลัง）",
-                "下船就到，Siriraj 醫院旁的在地市場，約 9:00–18:00；午餐在這吃：Koo Lib Heng（炸玉米）、Tee Yai Hoy Tod（蚵仔煎）、Tub Tim Krob Wang Lang（紅寶石椰奶冰）、Wang Lang Bakery；綠色大門那間倉庫是古著、二手衣",
-              ],
-              [
-                "13:30",
-                "橘旗快船 2 站到 Phra Arthit（N13），約 10 分",
-                "想看臥佛寺：改搭渡輪到對岸 Tha Chang，走約 10 分到臥佛寺（300 泰銖，只收現金），看完再 Grab 到 Phra Athit 路",
-              ],
-              ["14:00–17:00", "Phra Athit 路咖啡店或按摩", ""],
-              [
-                "17:30",
-                "Phra Sumen 堡壘／Santichaiprakarn 公園看夕陽",
-                "1 月初約 18:00 日落",
-              ],
-              ["18:15", "Grab 到 Thipsamai（約 10 分，走路約 20 分）", ""],
-              [
-                "18:30–19:30",
-                "Thipsamai 鬼門炒河粉晚餐",
-                "313 Maha Chai Rd（本店）；9:00–24:00，週二公休；晚餐時段常要排隊；招牌是蛋皮包的炒河粉，現榨柳橙汁也有名",
-              ],
-              [
-                "19:45",
-                "Grab 回 Rambuttri 路（約 10 分）→ 20:30 考山路主街",
-                "",
-              ],
-              [
-                "22:00",
-                "Grab 回 Thong Lo（約 30–45 分）",
-                "走到大路上比較好叫車",
-              ],
-            ],
-            n: [
-              "市場巷子窄、人多，包包背前面；很多攤只收現金",
-              "Thipsamai 排太久的備案：Phra Athit 路的 Roti Mataba（泰式穆斯林烤餅、咖哩），或 Chakrapong 路的 Kuay Tiew Ped Yang Banglamphu（鴨肉麵）",
-              "橘旗快船約 18:00–19:00 收班，回程一定搭 Grab",
-              "考山路主街人多，包包背前面；炸蟲攤拍照通常要付錢",
-            ],
-          },
-          {
-            id: "d0104",
-            d: "1/4",
-            w: "週一",
-            t: "Dib Bangkok 美術館＋深夜去機場",
-            s: "K",
-            o: "10:00 Dib Bangkok 美術館（Soi 40，飯店附近）→ 午餐 → FRIEND FRIEND（Emporium）、補漏、按摩、收行李；19:30 前吃完晚餐 → 小睡、洗澡 → 22:45 Grab 去機場 → 23:30 前到 BKK → 1/5 02:35（泰國時間）CI 838 起飛 → 07:15（台灣時間）抵達桃園第一航廈",
-            info: [
-              "<b>班機是 1/5（二）02:35 起飛，1/4 晚上就要出發！</b>",
-              "中華航空 <b>CI 838</b>（A321neo，直飛）：02:35 曼谷蘇凡納布（泰國時間）→ 07:15 桃園第一航廈（台灣時間），飛行 3h40m",
-              "飯店已確認：櫃台 24 小時有人，22:30 退房沒問題，房間可以用到出發",
-            ],
-            i: [
-              [
-                "10:00–12:30",
-                "Dib Bangkok 美術館",
-                "泰國第一間國際當代美術館，1980 年代倉庫改建；111 Soi Sukhumvit 40，飯店 Grab 約 5–10 分，或 BTS Ekkamai 走約 10–15 分；10:00–19:00（最後入場 18:00），週三公休；現在的展是 Giving Life（Alexander Calder 動態雕塑＋33 位泰國藝術家，展到 2027/5/3）；中庭有石球裝置可拍照",
-              ],
-              ["12:30", "Ekkamai／Thong Lo 一帶吃午餐", ""],
-              [
-                "下午",
-                "FRIEND FRIEND（Emporium 3 樓）",
-                "BTS Thong Lo 坐 1 站到 Phrom Phong；從 Soi Methi Niwet 那側入口上去，10:00–20:00；生活選物、廚房用品、Sauce 咖啡、Tyler 果汁",
-              ],
-              ["", "補漏、買伴手禮、按摩，下午回飯店收行李", ""],
-              ["19:30", "吃完晚餐回飯店", "不要跑太遠"],
-              [
-                "20:00",
-                "小睡、洗澡、最後檢查行李",
-                "護照、充電器、行動電源放隨身",
-              ],
-              ["22:30", "退房、交鑰匙，驗房後拿回 THB 2,000 押金", ""],
-              [
-                "22:45",
-                "Grab 去機場",
-                "深夜約 30–40 分；機場捷運末班約 24:00，直接 Grab 最省事",
-              ],
-              ["23:30", "抵達 BKK → 中華航空櫃台報到、託運 → 出境、安檢", ""],
-              ["01:45", "到登機門", "以登機證時間為準"],
-              ["02:35", "1/5 CI 838 起飛", "泰國時間；飛行 3h40m"],
-              ["07:15", "抵達桃園機場第一航廈", "台灣時間"],
-            ],
-            n: [
-              "Dib Bangkok 門票 150–700 泰銖依票種而定，建議先在官網或 Klook 買；James Turrell 光線房間要另外預約時段，買票時一起訂",
-              "剩下的泰銖可以在出境前用掉",
-              "日期很容易看錯：班機是 1/5，但人 1/4 晚上就要到機場",
-            ],
-          },
-        ];
-        const keyT = new Set([
-          "9:30–9:45",
-          "13:50",
-          "02:35",
-          "16:45",
-          "6:50",
-          "8:50",
-          "9:45",
-          "16:30",
-          "22:45",
-          "23:30",
-        ]);
-        document.getElementById("tks").innerHTML = D.map(
-          (x) =>
-            `<a class="tk" href="#${x.id}" data-id="${x.id}"><span class="d">${x.d}</span><span class="w">${x.w}</span></a>`,
-        ).join("");
-        document.getElementById("ovr").innerHTML = D.map(
-          (x) =>
-            `<tr class="${x.s == "K" ? "alt" : ""}"><td><a href="#${x.id}">${x.d}（${x.w.slice(1)}）</a></td><td>${x.o}</td></tr>`,
-        ).join("");
-        document.getElementById("days").innerHTML = D.map(
-          (x, k) => `<section class="band day" id="${x.id}"><div class="wrap">
-<div class="dhead"><div class="n">${x.d}</div><div class="wk">第 ${k + 1} 天 · ${x.w}</div><h2>${x.t}</h2>
-<span class="stay ${x.s == "K" ? "k" : ""}">住 ${x.s == "K" ? "karaarom（Thong Lo）" : "Sachas（Asok）"}</span></div>
-<div>${x.info ? `<ul class="info">${x.info.map((a) => `<li>${a}</li>`).join("")}</ul>` : ""}
-<ol class="sch">${x.i.map((a) => `<li class="${keyT.has(a[0]) ? "key" : ""}"><span class="t">${a[0]}</span><span class="x">${a[1]}${a[2] ? `<small>${a[2]}</small>` : ""}</span></li>`).join("")}</ol>
-${x.n.length ? `<div class="notes"><h3>提醒</h3><ul>${x.n.map((a) => `<li>${a}</li>`).join("")}</ul></div>` : ""}</div></div></section>`,
-        ).join("");
-        const tks = [...document.querySelectorAll(".tk")];
-        const io = new IntersectionObserver(
-          (es) => {
-            for (const e of es)
-              if (e.isIntersecting) {
-                tks.forEach((t) =>
-                  t.classList.toggle("on", t.dataset.id == e.target.id),
-                );
-                const a = tks.find((t) => t.dataset.id == e.target.id);
-                a &&
-                  a.parentElement.scrollTo({
-                    left: a.offsetLeft - 40,
-                    behavior: "smooth",
-                  });
-              }
-          },
-          { rootMargin: "-40% 0px -55% 0px" },
-        );
-        document.querySelectorAll(".day").forEach((s) => io.observe(s));
-      }
-    </script>
-  </body>
+<style>
+.days{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.days .row{display:flex;gap:8px;padding:12px max(5vw,16px)}
+.tk{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px 7px;min-width:76px;text-align:center;position:relative}
+.tk::after{content:"";position:absolute;left:-1px;right:-1px;top:50%;border-top:1px dashed var(--line)}
+.tk .d{display:block;font-weight:900;font-size:17px;line-height:1.2}
+.tk .w{display:block;font-size:13px;color:var(--mute);margin-top:5px}
+.tk:hover,.tk:focus-visible{border-color:var(--gold);outline:none}
+.tk.on{background:var(--gold);border-color:var(--gold);color:#1c1405}.tk.on .w{color:#3d2b06}
+/* 手機翻頁模式：html.paged 由下方 script 依螢幕大小切換 */
+.tk.pg,.pager{display:none}
+.paged .tk.pg{display:block}
+.paged [data-page]:not(.cur){display:none}
+.paged .days .row{padding-block:8px}
+.paged .tk{padding:4px 10px 5px;min-width:64px}
+.paged .tk .d{font-size:16px}.paged .tk .w{font-size:12px;line-height:1.4;margin-top:3px}
+.paged body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+.paged .pager{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:space-between;gap:10px;padding:8px max(5vw,16px) calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.pager button{flex:1;min-height:44px;font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer;touch-action:manipulation}
+.pager button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.pager button:disabled{visibility:hidden}
+</style>
+<nav class="days" aria-label="日期"><div class="row scroll" id="tks"></div></nav>
+
+<style>
+.over{background:var(--bg)}
+.over h2,.day h2,.extra h2{font-size:clamp(26px,3.4vw,34px);font-weight:900}
+.over p.lead{color:var(--mute);margin:8px 0 22px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:500}
+td:first-child{white-space:nowrap;font-weight:700;width:7.5em}
+tr.alt td:first-child{color:var(--pink)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:4.5em;margin-inline-start:-5em;color:var(--mute);font-weight:400;font-size:13px}}
+</style>
+<section class="band over" id="overview">
+  <div class="wrap">
+    <h2>每日行程總覽</h2>
+    <p class="lead">點日期跳到當天的詳細安排。粉紅色日期＝住 karaarom（Thong Lo）。</p>
+    <table class="stack"><thead><tr><th>日期</th><th>行程</th></tr></thead><tbody id="ovr"></tbody></table>
+    <div class="notes"><h3>隨時可買（不排進行程）</h3><ul>
+      <li><b>Mae Varee 芒果糯米飯（แม่วารี）</b>：1 Thong Lo Rd，BTS Thong Lo 3 號出口走 1 分，離 karaarom 很近</li>
+      <li>每天 6:00–22:00；只能外帶，買回飯店吃（糯米飯買完一小時內最好吃）</li>
+      <li>住 karaarom（12/30–1/4）每天進出 BTS Thong Lo 都會經過，想吃再買</li>
+    </ul></div>
+  </div>
+</section>
+
+<style>
+.day{border-top:1px solid var(--line)}
+.day .wrap{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:760px){.day .wrap{grid-template-columns:minmax(0,1fr)}}
+.dhead .n{font-size:52px;font-weight:900;line-height:1;color:var(--gold)}
+.dhead .wk{font-size:15px;color:var(--mute);margin:6px 0 12px}
+.dhead h2{font-size:24px}
+.stay{display:inline-block;margin-top:14px;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--teal);color:#f4efe2}
+.stay.k{background:var(--pink);color:#fff}
+.stay.kl{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--mute)}
+.sch{list-style:none;margin:0;padding:0}
+.sch li{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.sch .t{font-weight:900;font-size:17px;white-space:nowrap;color:var(--teal);font-variant-numeric:tabular-nums}
+:root[data-theme=dark] .sch .t{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sch .t{color:var(--gold)}}
+.sch .x{font-size:16px}
+.sch .x small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.key .t,.key .x>b:first-child{color:var(--pink)!important}
+.notes{margin-top:18px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:14px 18px}
+.notes h3{font-size:14px;color:var(--mute);font-weight:500;margin-bottom:6px}
+.notes ul{margin:0;padding-left:1.15em;font-size:15px}
+.notes li+li{margin-top:4px}
+.info{margin:0 0 14px;padding-left:1.15em;font-size:15px}
+.info li+li{margin-top:3px}
+/* 精簡版：重點框＋可展開的細節 */
+.must{background:color-mix(in srgb,var(--gold) 16%,var(--card));border-radius:12px;padding:14px 18px;margin-bottom:14px}
+.must h3{font-size:14px;font-weight:700;margin-bottom:6px}
+.must ul{margin:0;padding-left:1.15em;font-weight:500}
+.must li+li{margin-top:4px}
+.sch .x{font-weight:500}.sch .x small,.sch .x .more{font-weight:400}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;touch-action:manipulation}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:8px;height:8px;margin:.5em 4px 0 0;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open]>summary::after{transform:translateY(4px) rotate(225deg)}
+summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:4px}
+.sch summary{margin:-10px 0;padding:10px 0}
+.sch .more{color:var(--mute);font-size:15px;padding-top:10px}
+.sch .more p{margin:0}.sch .more p+p{margin-top:4px}
+details.notes summary{font-weight:700;font-size:15px;margin:-14px -18px;padding:14px 18px}
+details.notes[open] summary{margin-bottom:0}
+details.notes ul+ul{margin-top:4px}
+.paged .dhead .n{display:inline-block;font-size:34px}.paged .dhead .wk{display:inline-block;margin:0 0 0 10px}
+.paged .dhead h2{margin-top:6px}.paged .stay{margin-top:10px}
+.over td a{text-decoration:none}.over td:first-child a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.day .sch li{grid-template-columns:6.4em minmax(0,1fr)}.over .stack tr{grid-template-columns:6.6em minmax(0,1fr)}.over .stack td{padding-inline-start:0}.over .stack td::before{content:none}}
+@media(max-width:600px){.sch li{grid-template-columns:5.4em minmax(0,1fr);gap:10px}.sch .t{font-size:15px}.dhead .n{font-size:42px}}
+</style>
+<main id="days"></main>
+
+<style>
+.extra{background:var(--teal);color:#f4efe2}
+.extra .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(24px,4vw,56px)}
+.extra h2{color:#fff;margin-bottom:14px}
+.extra ul{margin:0;padding-left:1.15em;color:#dbe8e3}
+.extra li+li{margin-top:7px}
+.extra b{color:#f2c96a}
+.extra a{color:#ffd27a}
+footer{padding:22px max(5vw,16px);font-size:13px;color:var(--mute);text-align:center}
+</style>
+<section class="band extra" id="tips">
+  <div class="wrap">
+    <div>
+      <h2>跑步</h2>
+      <ul>
+        <li>早上 5:30–6:30 最好，8 點後太熱</li>
+        <li><b>Benjakitti 森林公園</b>（離 Sachas 最近）：環湖約 2 公里，有距離標示和飲水機；另有約 2.8 公里跑道、5.8 公里自然步道</li>
+        <li><b>Lumphini 公園</b>：一圈 2.5 公里，04:30–22:00；Sala Daeng 入口有置物櫃（自備鎖）、淋浴（10 泰銖）</li>
+        <li>長距離：Lumphini → Green Mile 高架步道 → Benjakitti 繞湖＋森林步道 → 原路回，約 8–10 公里不用過馬路</li>
+        <li><b>Benchasiri 公園</b>（離 karaarom 最近，BTS Phrom Phong 6 號出口）：環湖約 700 公尺</li>
+        <li>可以跑的早上：12/26、1/3、1/4</li>
+        <li>參考：<a href="https://rundida.com/guide/running-in-bangkok/">曼谷跑步路線指南</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>注意事項</h2>
+      <ul>
+        <li>大皇宮 8:30–16:30，最晚 15:30 買票，外國人約 500 泰銖；須遮肩遮膝；門口說「今天關門」的多半是騙子</li>
+        <li>美功鐵道市場火車進站約 8:30、11:10、14:30、17:40（當天再確認）</li>
+        <li>安帕瓦水上市場只有週五到週日開</li>
+        <li>中國城很多攤販週一休息</li>
+        <li>Dib Bangkok 美術館週三公休，排在 1/4（一）</li>
+        <li>很多攤販只收現金，泰銖多備一點；擁擠的地方包包背前面</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<footer>最後更新 2026/12/16 · 行程仍可能調整</footer>
+<nav class="pager" aria-label="換頁"><button type="button" id="pgPrev"></button><button type="button" id="pgNext"></button></nav>
+
+<script>
+{
+const D=[
+{id:"d1225",d:"12/25",w:"週五",t:"抵達曼谷",s:"S",o:"10:50 前到桃園機場第一航廈 → 13:50（台灣時間）CI 835 起飛 → 16:45（泰國時間）落地 BKK → 機場捷運 → 19:00 入住 → Terminal 21 晚餐（太晚改吃 Gigi Eatery）→ 腳底按摩",
+ info:["中華航空 <b>CI 835</b>（A321neo，直飛）：13:50 桃園第一航廈（台灣時間）→ 16:45 曼谷蘇凡納布（泰國時間），飛行 3h55m","可在中華航空「管理行程」先線上報到、選位"],
+ i:[["10:50","到桃園機場第一航廈，中華航空櫃台報到、託運","起飛前 3 小時到（台灣時間）"],
+ ["13:50","CI 835 起飛","台灣時間；飛行 3h55m"],
+ ["16:45","落地 BKK（泰國時間），入境＋領行李約 1 小時","機場辦 SIM、換少量泰銖"],
+ ["18:00","B1 搭機場捷運","尖峰約每 10 分一班；出發前看 Airport Rail Link 官方 Facebook 有無故障，故障就改搭 Grab"],
+ ["","Makkasan 站下車 → 有頂高架步道（約 5–8 分）到 MRT Phetchaburi","MRT 另外買票，坐 1 站到 Sukhumvit，走 5 分鐘到飯店"],
+ ["19:00","入住 Sachas Hotel UNO Asoke",""],
+ ["19:30","Terminal 21 頂樓 Pier 21 美食街",""],
+ ["21:00","腳底按摩，早睡",""]],
+ n:["晚餐備案：19:30 前還沒辦好入住，就改吃 <b>Gigi Eatery Asoke</b>（飯店旁走路 1–2 分，7:00–24:00，地中海／義式，價位中高）"]},
+{id:"d1226",d:"12/26",w:"週六",t:"Fran's 早午餐＋恰圖恰＋紅樓＋Liabduan 夜市",s:"S",o:"10:00 Fran's Sathorn 早午餐 → 12:00–15:30 恰圖恰週末市集 → 15:30–17:30 紅樓（Red Building Vintage）→ MRT 回 Asok 放戰利品、休息 → 18:45 再出門，Liabduan Danneramit 夜市晚餐 → 21:45 回飯店",
+ i:[["9:35","出門：MRT Sukhumvit 搭藍線到 Lumphini（2 站，約 5 分），出站走約 5 分",""],
+ ["10:00–11:15","Fran's Sathorn 早午餐（Fran's – Brunch & Greens）","58 Soi Ngam Duphli（Sathorn Soi 1 口）；溫室造型老房子＋花園，有冷氣座位，8:00 開門；已訂位"],
+ ["11:15","MRT Lumphini 搭藍線直達 Kamphaeng Phet（不用轉車，約 30 分）","出站就是市集，紅樓也在這站附近；Chatuchak Park 站是前一站，要穿過公園走比較遠"],
+ ["12:00–15:30","恰圖恰週末市集（免門票）","先在 1 號門旁服務中心拿地圖，約好走散時的集合點；吃過早午餐，市集裡吃小吃就好；中午最熱，熱的時候躲到 JJ Mall 或 Mixt Chatuchak 吹冷氣"],
+ ["15:30–17:30","紅樓 Red Building Vintage Chatuchak（ตึกแดง）","在恰圖恰對面、Kamphaeng Phet 2 路上；有冷氣，古著、二手名牌、球鞋、收藏品、家飾；週五到日 10:00–21:00；可以殺價但不要壓太多"],
+ ["17:30","MRT 藍線直達 Sukhumvit（約 20 分）→ 約 18:00 回飯店放戰利品、休息","Kamphaeng Phet 或 Chatuchak Park 站上車"],
+ ["18:45","再出門：MRT Sukhumvit 搭藍線直達 Phahon Yothin（約 25 分，不用轉車）","夜市在 BTS Ha Yaek Lat Phrao／MRT Phahon Yothin 一帶，出站用 Google 地圖導航走過去，太遠就搭 Grab"],
+ ["19:15–21:15","Liabduan Danneramit 夜市（ตลาดเลียบด่วน ดันเนรมิต）","泰國第一座遊樂園 Dan Neramit（1976 年開幕）舊址，入口有城堡可以拍照；每天 16:00–24:00；路邊小吃、衣服飾品、現場表演、便宜的遊樂設施；晚餐在夜市吃"],
+ ["21:15","MRT Phahon Yothin → Sukhumvit，約 21:45 回飯店 → 按摩、早睡","隔天 8:20 要出門跟團"]],
+ n:["備案：逛完恰圖恰太累就不去夜市，改在 Asok 一帶吃晚餐（Terminal 21 頂樓 Pier 21 美食街）、按摩；夜市可改到 12/30 晚上","現金多帶一點，很多攤只收現金；帶可摺大購物袋、小風扇、水","殺價要客氣，買多件比較好談"]},
+{id:"d1227",d:"12/27",w:"週日",t:"安帕瓦水上市場＋美功鐵道＋螢火蟲",s:"S",o:"8:20 出門 → 9:00 Central World 集合，Klook 安帕瓦＋美功鐵道＋螢火蟲團 → 21:00 回到 Central World → 回飯店",
+ i:[["7:30","飯店附近吃早餐","Gigi Eatery 7:00 開，或 7-Eleven"],
+ ["8:20","BTS Asok → Chit Lom（2 站），走空橋到 Central World",""],
+ ["8:50","Central World 獨家貴賓室 G 樓集合","門牌標示「Central World Station」，找拿 Klook 標誌的導遊；要提前 10 分鐘到，遲到不退款"],
+ ["9:00","出發",""],
+ ["11:00","沙沒頌堪賴艾站搭火車到美功鐵道市場",""],
+ ["12:30","午餐：Daeng Seafood（40 多年老店，海鮮）","自費"],
+ ["14:30","邦功寺（樹中廟）","被榕樹根包住的佛堂"],
+ ["15:30","拉瑪二世國王紀念公園","博物館、泰式傳統房屋、文化表演"],
+ ["16:30","安帕瓦水上市場逛街、晚餐","晚餐自費"],
+ ["18:30","搭長尾船看螢火蟲",""],
+ ["19:30","搭車回曼谷",""],
+ ["21:00","抵達 Central World 解散 → BTS Chit Lom → Asok 回飯店","約 21:30 回到飯店"]],
+ n:["小巴沒有行李空間，只帶隨身小包","帶現金（午餐、晚餐、小費）、防曬、太陽眼鏡、帽子","要搭船、搭火車，不要穿短裙、高跟鞋；邦功寺要遮肩遮膝，建議穿長褲","<b>Klook 行程（安帕瓦＋美功鐵道＋螢火蟲團）：12/26 00:00 前可免費取消</b>"]},
+{id:"d1228",d:"12/28",w:"週一",t:"寺廟團＋Copper 吃到飽＋Central World",s:"S",o:"10:00 Siam Paragon 1 號門集合，Klook 寺廟團（大皇宮＋玉佛寺＋鄭王廟，門票已含）→ 14:30 ICONSIAM 解散 → 16:30 Copper Beyond Buffet → 18:30 逛 Central World → 20:30 回飯店",
+ i:[["8:30","飯店附近吃紮實的早餐","團不含餐，中間沒有午餐時間，可以帶點小零食"],
+ ["9:20","BTS Asok 搭淺綠線到 Siam（4 站，約 10 分），直通 Siam Paragon",""],
+ ["9:45","Siam Paragon <b>1 號門</b>集合","找穿藍色襯衫、有 TTD Global 標誌的工作人員；要提前 15 分鐘到，遲到不退款"],
+ ["10:00","出發",""],
+ ["10:45","大皇宮＋玉佛寺導覽",""],
+ ["13:00","搭渡船過昭披耶河",""],
+ ["13:15","鄭王廟導覽",""],
+ ["14:30","搭渡輪到 ICONSIAM 解散，直接去 Chit Lom（約 40–50 分），ICONSIAM 改到 12/29 再逛","<b>不搭船</b>：金線 Charoen Nakhon 站 → Krung Thon Buri 轉 BTS 深綠線 → Siam 轉淺綠線 → Chit Lom<br><b>搭船</b>：1 號碼頭搭付費接駁船到 Sathorn 碼頭（12 泰銖，帶零錢，約 15–20 分一班）→ BTS Saphan Taksin → Siam 轉淺綠線 → Chit Lom<br><b>備案</b>：直接 Grab 到 Gaysorn Amarin（約 25–40 分）"],
+ ["15:15","Gaysorn Amarin／Central World 吹冷氣、休息","吃一點小點心就好，留胃給吃到飽"],
+ ["16:30","Copper Beyond Buffet（Gaysorn Amarin 3 樓）","用餐約 2 小時，提早 10 分鐘到"],
+ ["18:30–20:30","逛 Central World","Brooo、DOWNTOWN Bangkok、Sundalo（泰國香水品牌）；也是曼谷雙年展展場之一；附近 Central Embassy 有聖誕裝飾"],
+ ["20:30","BTS Chit Lom → Asok 回飯店","隔天 7:00 接送，早點睡"]],
+ n:["服裝規定很嚴：上衣要有袖、遮住肩膀和肚子，下身穿寬鬆長褲或及踝長裙；<b>不能穿</b>無袖、露臍、透明衣物、短褲、迷你裙、破洞褲、緊身褲或貼身長褲、運動服、睡衣，也不能用披肩或圍巾遮肩","大皇宮、寺廟要脫鞋，穿好穿脫的鞋","中午後不回飯店，衣服要同時適合寺廟和餐廳","不能帶行李和大背包，背小包就好","帶防曬、帽子或傘、扇子、濕紙巾","<b>Klook 行程（大皇宮＋玉佛寺＋鄭王廟團）：12/27 00:00 前可免費取消</b>","大皇宮偶爾臨時關閉，12/27 晚上看 Klook 通知；真的關閉可以跟 12/30 對調"]},
+{id:"d1229",d:"12/29",w:"週二",t:"曼谷大象公園＋ICONSIAM",s:"S",o:"7:00 飯店接送，大象照護（上午場）→ 13:00–14:00 回飯店 → 下午到晚上逛 ICONSIAM → 回飯店按摩、整理行李",
+ i:[["6:30","起床，簡單吃早餐","7-Eleven 或前一晚先買麵包；園區有自助午餐"],
+ ["6:50","Sachas Hotel 大廳等接送，7:00 出發","共乘接送，實際時間可能提早或延後；確切時間和司機資訊會在前一晚（12/28）email 通知，記得看垃圾郵件匣"],
+ ["8:30","抵達園區報到（現場填保險表，要護照資料）→ 換衣服 → 準備大象食物、餵食、散步、泥巴浴 → 自助午餐 → 做草藥鼻通",""],
+ ["12:00","回程接送，約 13:00–14:00 回到飯店","洗澡、休息"],
+ ["15:30","出發去 ICONSIAM","BTS Asok → Siam 轉深綠線 → Saphan Taksin，下樓到 Sathorn 碼頭搭 ICONSIAM 付費接駁船（12 泰銖，約 45 分）；或深綠線坐到 Krung Thon Buri，轉金線到 Charoen Nakhon 站；累的話直接 Grab"],
+ ["16:30–20:00","逛 ICONSIAM","G 樓 SookSiam 室內水上市場吃晚餐；河邊看夕陽和夜景"],
+ ["20:00","回飯店 → 按摩、整理行李","Grab 約 30–40 分，或原路搭船／金線＋BTS；隔天換飯店"]],
+ n:["帶：替換衣物、泳裝、涼鞋（園區不提供涼鞋、防水靴）、防曬、太陽眼鏡、帽子、防蚊液、手機防水袋；毛巾、浴室、上衣園區有","護照資料先備好，報到時填保險表","<b>Klook 行程（大象公園）：12/28 07:00 前可免費取消</b>"]},
+{id:"d1230",d:"12/30",w:"週三",t:"換飯店＋象神博物館＋Asiatique",s:"K",o:"早上退房、行李寄放 karaarom → 象神博物館 → 15:00 後入住休息 → 晚上 Asiatique",
+ i:[["10:30","Sachas 退房 → Grab 到 karaarom（約 10–15 分），先寄放行李",""],
+ ["11:15","BTS Thong Lo 搭淺綠線到 Chang Erawan（約 30 分），出站走 5 分",""],
+ ["12:00–14:00","象神博物館","9:00–18:00，最晚 17:00 入場；只買單館票（不要買跟暹羅古城的聯票）；穿遮肩遮膝的衣服"],
+ ["15:00","BTS 回 Thong Lo，入住 karaarom","付 THB 2,000 現金押金；休息、洗澡"],
+ ["17:30","出發去 Asiatique","BTS Thong Lo → Saphan Taksin（Siam 轉車）→ Sathorn 碼頭搭免費接駁船"],
+ ["18:30–21:30","Asiatique 逛街、晚餐、坐摩天輪看河景夜景",""],
+ ["21:30","Grab 回 Thong Lo（約 25–35 分）",""]],n:[]},
+{id:"d1231",d:"12/31",w:"週四",t:"Talat Phlu＋Ari＋河岸跨年",s:"K",o:"9:30–9:45 到 AantArm Cafe 排隊（10:00 發號碼牌）→ 逛 Talat Phlu → 11:30 AantArm 用餐 → 下午 Ari 逛咖啡店、巷弄、晚餐 → 晚上河岸跨年（ICONSIAM 一帶，人極多）",
+ i:[["8:45","出門：BTS Thong Lo → Siam 轉深綠線 → Talat Phlu 站","約 40–45 分；出站用 Google 地圖導航走到 AantArm Cafe"],
+ ["9:30–9:45","到 AantArm Cafe 排隊","10:00 開始發號碼牌，只有約 8 個座位，要早點到"],
+ ["10:00–11:30","拿到號碼牌後逛 Talat Phlu 市場、散步","早上市場最熱鬧，可以邊逛邊吃點小東西"],
+ ["11:30","AantArm Cafe 用餐","11:30–15:00"],
+ ["14:00","BTS Talat Phlu → Siam 轉淺綠線 → Ari","約 45 分"],
+ ["15:00–18:00","Ari 巷弄散步、喝咖啡","NANA Coffee Roasters Ari（Ari Soi 4）、Landhaus Bakery（Ari Soi 1）；很多店 17:00–18:00 就關，跨年夜可能更早"],
+ ["18:00","Ari 晚餐","Phahonyothin Soi 7 路邊攤，或 Ong Tong Khao Soi（泰北咖哩麵）"],
+ ["19:30","出發去河岸跨年","BTS Ari → Siam 轉深綠線 → Saphan Taksin，再搭船；跨年夜人極多，早點出發"],
+ ["晚上","河岸跨年（ICONSIAM 一帶）","人極多，約好走散集合點；結束後 Grab 很難叫，先走一段再叫"]],n:[]},
+{id:"d0101",d:"1/1",w:"週五",t:"中國城、嵩越路",s:"K",o:"睡飽 → 12:00 出門，MRT 直達中國城：午餐 → 龍蓮寺、三聘巷、Song Wat 路（Wanjai House 芒果糯米飯）、Talat Noi、金佛寺、嵩越路 → 晚上到倫披尼公園西南角晃晃、Silom 一帶晚餐 → 回 Thong Lo",
+ i:[["12:00","出門：BTS Thong Lo → Asok，轉 MRT Sukhumvit 搭藍線直達 Wat Mangkon（約 40 分）","前一晚跨年，睡飽再出門"],
+ ["12:45–15:00","午餐 → 龍蓮寺 → 三聘巷 → Song Wat 路","出 Wat Mangkon 站先在附近吃午餐（小吃、粿條），龍蓮寺就在站旁；往南走進三聘巷（批發小巷，飾品、文具、雜貨），再往河邊走到 Song Wat 路（老倉庫、香料行、壁畫）。<b>Wanjai House</b> 芒果糯米飯在 1190 Song Wat Rd，約 10:00–19:00"],
+ ["15:00–17:00","Talat Noi → 金佛寺 → 嵩越路","沿 Song Wat 路往東南走到 Talat Noi 老街（老房子、壁畫、河邊咖啡店，可以坐下休息）；再往北走到中國城牌樓旁的金佛寺（約 17:00 關門，晚了就看外觀）；從牌樓往嵩越路走一小段，看金飾店、中藥行、老店"],
+ ["17:00","MRT Hua Lamphong 搭藍線到 Si Lom（2 站，約 5 分）","金佛寺旁就是 Hua Lamphong 站，不用走回 Wat Mangkon；Si Lom 站 1 號出口出來，過馬路就是公園"],
+ ["17:30–20:00","倫披尼公園西南角晃晃","Rama IV 路和 Ratchadamri 路口的入口，拉瑪六世銅像後面的廣場；公園 22:00 關；晚餐在公園旁的 Silom／Sala Daeng 一帶吃"],
+ ["20:00","MRT Si Lom → Sukhumvit → 轉 BTS 回 Thong Lo（約 30 分）","前一晚跨年，早點回去休息"]],
+ n:["元旦部分老店可能休息（Wanjai 也是），出發前在 Google 地圖確認；太多店沒開可以跟 1/2 對調，但 1/2 的 Northeast 週日公休，對調前先看日期","嵩越路人多，包包背前面"]},
+{id:"d0102",d:"1/2",w:"週六",t:"Northeast 午餐＋Siam 一日＋朱拉隆功夜市",s:"K",o:"Northeast（Rama IV 路）午餐 → Runtitude SHOP → 逛 MBK Center、DON DON DONKI → Siam 一帶逛街 → 朱拉隆功夜市",
+ i:[["11:15","出門：BTS Thong Lo → Asok，轉 MRT 藍線到 Silom（約 30 分）","出站走約 8 分"],
+ ["11:45–12:45","Northeast 午餐","1010, 12-15 Rama IV Rd；週一到週六 11:00–21:00，<b>週日公休</b>；招牌咖哩炒蟹（Poo Pad Pong Curry）、泰式炸物、炒飯；平日是附近上班族的午餐店，週六人比較少"],
+ ["12:45","Grab 到 National Stadium（約 15 分）",""],
+ ["13:15","Runtitude SHOP, BKK（跑步用品）","國家體育場園區內 Shop 5，12:30–21:00（假日可能不同）"],
+ ["14:00–15:00","逛 MBK Center、DON DON DONKI MBK","買零食、伴手禮"],
+ ["15:00–18:00","Siam Square／Siam Center／Siam Discovery／Siam Paragon","FRANK.、Absolute Siam Store、LOFT EYES、Calm outdoors、Daddy and the Muscle Academy；18:00 從 Siam 走到夜市約 15–20 分，或 Grab 約 10 分"],
+ ["18:30–21:00","朱拉隆功夜市（Banthat Thong 路）","<b>Jeh O Chula</b>（必比登，Tom Yum Mama，16:30–24:00）排隊 1–2 小時，一到先登記拿號碼；另有 Nueng Nom Nua 牛奶吐司、Mae Duan 冰品、炸魚丸、金浦魚粥"],
+ ["21:00","Grab 回 Thong Lo（約 20–30 分）",""]],
+ n:["新年連假後第一天，部分小店可能還在休假；商場、MBK Center 一般照常營業","Northeast 沒開的話，改回原本的 MBK Center 美食街午餐（12:00 出門直接到 National Stadium）"]},
+{id:"d0103",d:"1/3",w:"週日",t:"王朗市場＋Phra Arthit＋Thipsamai＋考山路",s:"K",o:"早上坐船到王朗市場（Wang Lang Market）逛、吃午餐 → Phra Arthit 咖啡、按摩 → 傍晚河邊看夕陽 → Thipsamai 鬼門炒河粉晚餐 → Rambuttri 路、考山路",
+ i:[["10:30","BTS Thong Lo → Saphan Taksin，下樓就是 Sathorn 碼頭","約 35 分，Siam 轉車"],
+ ["","搭昭披耶河橘旗快船到 Wang Lang／Prannok 碼頭（N10），約 25 分","16 泰銖；沿河看鄭王廟、大皇宮外觀"],
+ ["11:30–13:30","王朗市場 Wang Lang Market（ตลาดวังหลัง）","下船就到，Siriraj 醫院旁的在地市場，約 9:00–18:00；午餐在這吃：Koo Lib Heng（炸玉米）、Tee Yai Hoy Tod（蚵仔煎）、Tub Tim Krob Wang Lang（紅寶石椰奶冰）、Wang Lang Bakery；綠色大門那間倉庫是古著、二手衣"],
+ ["13:30","橘旗快船 2 站到 Phra Arthit（N13），約 10 分","想看臥佛寺：改搭渡輪到對岸 Tha Chang，走約 10 分到臥佛寺（300 泰銖，只收現金），看完再 Grab 到 Phra Athit 路"],
+ ["14:00–17:00","Phra Athit 路咖啡店或按摩",""],
+ ["17:30","Phra Sumen 堡壘／Santichaiprakarn 公園看夕陽","1 月初約 18:00 日落"],
+ ["18:15","Grab 到 Thipsamai（約 10 分，走路約 20 分）",""],
+ ["18:30–19:30","Thipsamai 鬼門炒河粉晚餐","313 Maha Chai Rd（本店）；9:00–24:00，週二公休；晚餐時段常要排隊；招牌是蛋皮包的炒河粉，現榨柳橙汁也有名"],
+ ["19:45","Grab 回 Rambuttri 路（約 10 分）→ 20:30 考山路主街",""],
+ ["22:00","Grab 回 Thong Lo（約 30–45 分）","走到大路上比較好叫車"]],
+ n:["市場巷子窄、人多，包包背前面；很多攤只收現金","Thipsamai 排太久的備案：Phra Athit 路的 Roti Mataba（泰式穆斯林烤餅、咖哩），或 Chakrapong 路的 Kuay Tiew Ped Yang Banglamphu（鴨肉麵）","橘旗快船約 18:00–19:00 收班，回程一定搭 Grab","考山路主街人多，包包背前面；炸蟲攤拍照通常要付錢"]},
+{id:"d0104",d:"1/4",w:"週一",t:"Dib Bangkok 美術館＋深夜去機場",s:"K",o:"10:00 Dib Bangkok 美術館（Soi 40，飯店附近）→ 午餐 → FRIEND FRIEND（Emporium）、補買前幾天沒買到的東西、按摩、收行李；19:30 前吃完晚餐 → 小睡、洗澡 → 22:45 Grab 去機場 → 23:30 前到 BKK → 1/5 02:35（泰國時間）CI 838 起飛 → 07:15（台灣時間）抵達桃園第一航廈",
+ info:["<b>班機是 1/5（二）02:35 起飛，1/4 晚上就要出發！</b>","中華航空 <b>CI 838</b>（A321neo，直飛）：02:35 曼谷蘇凡納布（泰國時間）→ 07:15 桃園第一航廈（台灣時間），飛行 3h40m","飯店已確認：櫃台 24 小時有人，22:30 退房沒問題，房間可以用到出發"],
+ i:[["10:00–12:30","Dib Bangkok 美術館","泰國第一間國際當代美術館，1980 年代倉庫改建；111 Soi Sukhumvit 40，飯店 Grab 約 5–10 分，或 BTS Ekkamai 走約 10–15 分；10:00–19:00（最後入場 18:00），週三公休；現在的展是 Giving Life（Alexander Calder 動態雕塑＋33 位泰國藝術家，展到 2027/5/3）；中庭有石球裝置可拍照"],
+ ["12:30","Ekkamai／Thong Lo 一帶吃午餐",""],
+ ["下午","FRIEND FRIEND（Emporium 3 樓）","BTS Thong Lo 坐 1 站到 Phrom Phong；從 Soi Methi Niwet 那側入口上去，10:00–20:00；生活選物、廚房用品、Sauce 咖啡、Tyler 果汁"],
+ ["","補買前幾天沒買到的東西和伴手禮、按摩，下午回飯店收行李",""],
+ ["19:30","吃完晚餐回飯店","不要跑太遠"],
+ ["20:00","小睡、洗澡、最後檢查行李","護照、充電器、行動電源放隨身"],
+ ["22:30","退房、交鑰匙，驗房後拿回 THB 2,000 押金",""],
+ ["22:45","Grab 去機場","深夜約 30–40 分；機場捷運末班約 24:00，直接 Grab 最省事"],
+ ["23:30","抵達 BKK → 中華航空櫃台報到、託運 → 出境、安檢",""],
+ ["01:45","到登機門","以登機證時間為準"],
+ ["02:35","1/5 CI 838 起飛","泰國時間；飛行 3h40m"],
+ ["07:15","抵達桃園機場第一航廈","台灣時間"]],
+ n:["Dib Bangkok 門票 150–700 泰銖依票種而定，建議先在官網或 Klook 買；James Turrell 光線房間要另外預約時段，買票時一起訂","剩下的泰銖可以在出境前用掉","日期很容易看錯：班機是 1/5，但人 1/4 晚上就要到機場"]}
+];
+/* 每天的精簡設定：top＝別錯過、key＝不能遲到的時間、s＝較短的標題（原文收進細節；null＝併入上一列）、more＝補充提醒。D 裡的 o（長版總覽）目前不顯示 */
+const K={
+d1225:{key:["10:50","13:50"],top:["10:50 前到桃園機場第一航廈","搭機場捷運前，先看官方 Facebook 有無故障","19:30 前沒辦好入住，晚餐改吃 Gigi Eatery"],
+ s:{"10:50":"到桃園機場第一航廈報到","16:45":"落地曼谷 BKK（泰國時間）","18:00":"機場捷運到 Makkasan 站","":"走到 MRT Phetchaburi，坐 1 站到 Sukhumvit"}},
+d1226:{top:["Fran's 已訂位","多帶現金，市集很多攤只收現金","逛完太累就跳過夜市，在 Asok 吃晚餐"],
+ s:{"9:35":"MRT Sukhumvit → Lumphini","10:00–11:15":"Fran's Sathorn 早午餐","11:15":"MRT 直達 Kamphaeng Phet","15:30–17:30":"紅樓 Red Building Vintage","17:30":"MRT 回飯店放東西、休息","18:45":"MRT 直達 Phahon Yothin","19:15–21:15":"Liabduan Danneramit 夜市、晚餐","21:15":"MRT 回飯店，早點睡"}},
+d1227:{klook:1,key:["8:50"],top:["8:50 前到 Central World G 樓集合，遲到不退款","帶現金：午餐、晚餐、小費都不含","穿長褲、遮肩，不要穿短裙和高跟鞋"],
+ s:{"8:50":"Central World G 樓集合","9:00":null,"11:00":"搭火車到美功鐵道市場","12:30":"午餐：Daeng Seafood","21:00":"Central World 解散，BTS 回飯店"}},
+d1228:{klook:1,key:["9:45","16:30"],top:["9:45 到 Siam Paragon 1 號門集合，遲到不退款","穿有袖上衣＋寬鬆長褲或及踝長裙，不能用披肩遮","16:30 Copper，提早 10 分鐘到"],
+ s:{"8:30":"早餐吃飽（團不含餐）","9:20":"BTS Asok → Siam","10:00":null,"13:00":null,"14:30":"ICONSIAM 解散，搭金線或船，轉 BTS 到 Chit Lom"}},
+d1229:{klook:1,key:["6:50"],top:["6:50 在大廳等接送，確切時間看前一晚的 email（含垃圾郵件匣）","帶護照資料、替換衣物、泳裝、涼鞋","晚上整理行李，隔天換飯店"],
+ s:{"6:50":"飯店大廳等接送，7:00 出發","8:30":"大象公園：餵食、泥巴浴、午餐、草藥鼻通","12:00":"回程，13:00–14:00 到飯店"}},
+d1230:{top:["Sachas 12:00 前退房，karaarom 15:00 起入住","準備 THB 2,000 現金付押金","象神博物館要遮肩遮膝，只買單館票"],
+ s:{"10:30":"退房，Grab 到 karaarom 寄放行李","11:15":"BTS Thong Lo → Chang Erawan","15:00":"回 karaarom 入住、休息"}},
+d1231:{key:["9:30–9:45"],top:["9:45 前到 AantArm 排隊，10:00 發號碼牌，只有約 8 個座位","Ari 很多店 17:00–18:00 就關，今天可能更早","跨年人極多：先約好走散集合點，結束後走一段再叫 Grab"],
+ s:{"8:45":"BTS Thong Lo → Talat Phlu","10:00–11:30":"逛 Talat Phlu 市場","14:00":"BTS Talat Phlu → Ari"},
+ more:["AantArm Cafe：11:30–15:00，週二、週三公休；電話 081-831-7630"]},
+d0101:{top:["元旦部分老店可能休息，出發前查 Google 地圖","金佛寺約 17:00 關門"],
+ s:{"12:00":"BTS＋MRT 到 Wat Mangkon","17:00":"MRT Hua Lamphong → Si Lom","20:00":"MRT＋BTS 回 Thong Lo"}},
+d0102:{top:["Northeast 沒開，就改吃 MBK Center 美食街","Jeh O Chula 要排 1–2 小時，一到先登記拿號碼"],
+ s:{"11:15":"BTS＋MRT 到 Silom","15:00–18:00":"Siam 一帶逛街"}},
+d0103:{top:["多帶現金，市場很多攤只收現金","約 18:00 日落，17:30 到河邊","橘旗快船約 18:00–19:00 收班，回程搭 Grab"],
+ s:{"10:30":"BTS Thong Lo → Saphan Taksin","":"橘旗快船到 Wang Lang 碼頭（N10）","11:30–13:30":"王朗市場、午餐","13:30":"橘旗快船到 Phra Arthit（N13）"}},
+d0104:{key:["22:45","23:30","02:35"],top:["班機是 1/5 凌晨 02:35，今晚就要去機場","22:45 搭 Grab 出發，23:30 前到 BKK","Dib 門票先買，光線房間要另外預約時段"],
+ s:{"20:00":"小睡、洗澡、檢查行李","22:30":"退房，拿回 THB 2,000 押金","23:30":"到 BKK 報到、託運、出境"}}
+};
+const rows=x=>{const k=K[x.id],out=[];
+ for(const [t,h,m] of x.i){const s=k.s[t];
+  if(s===null){out[out.length-1].m.push(`${t} ${h}${m?`：${m}`:''}`);continue}
+  const r={t,h:s||h,m:[],note:''};
+  if(s)r.m.push(h);
+  if(m)!s&&m.length<=14?r.note=m:r.m.push(m);
+  out.push(r)}
+ return out.map(r=>{const h=r.h+(r.note?`<small>${r.note}</small>`:'');
+  return `<li class="${(k.key||[]).includes(r.t)?'key':''}"><span class="t">${r.t}</span><div class="x">${r.m.length?`<details><summary><span>${h}</span></summary><div class="more">${r.m.map(p=>`<p>${p}</p>`).join('')}</div></details>`:h}</div></li>`}).join('')};
+const ul=(a,c='')=>a&&a.length?`<ul class="${c}">${a.map(v=>`<li>${v}</li>`).join('')}</ul>`:'';
+const extra=x=>{const h=ul(x.info)+ul([...x.n,...(K[x.id].more||[])]);return h?`<details class="notes"><summary>其他提醒</summary>${h}</details>`:''};
+document.getElementById('tks').innerHTML='<a class="tk pg" href="#overview" data-id="overview"><span class="d">總覽</span><span class="w">航班飯店</span></a>'+D.map(x=>`<a class="tk" href="#${x.id}" data-id="${x.id}"><span class="d">${x.d}</span><span class="w">${x.w}</span></a>`).join('')+'<a class="tk pg" href="#tips" data-id="tips"><span class="d">資訊</span><span class="w">跑步注意</span></a>';
+document.getElementById('ovr').innerHTML=D.map(x=>`<tr class="${x.s=='K'?'alt':''}"><td><a href="#${x.id}">${x.d}（${x.w.slice(1)}）</a></td><td><a href="#${x.id}">${x.t}</a></td></tr>`).join('');
+document.getElementById('days').innerHTML=D.map((x,k)=>`<section class="band day" id="${x.id}"><div class="wrap">
+<div class="dhead"><div class="n">${x.d}</div><div class="wk">第 ${k+1} 天 · ${x.w}</div><h2>${x.t}</h2>
+<span class="stay ${x.s=='K'?'k':''}">住 ${x.s=='K'?'karaarom（Thong Lo）':'Sachas（Asok）'}</span>${K[x.id].klook?' <span class="stay kl">Klook 行程</span>':''}</div>
+<div><div class="must"><h3>別錯過</h3>${ul(K[x.id].top)}</div>
+<ol class="sch">${rows(x)}</ol>
+${extra(x)}</div></div></section>`).join('');
+const tks=[...document.querySelectorAll('.tk')];
+/* 長頁面：依捲動位置亮起日期。不用 IntersectionObserver，因為 rootMargin 在跨網域 iframe 裡無效 */
+const dayEls=[...document.querySelectorAll('.day')],bar=document.querySelector('.days');
+let lit=null,tick=0;
+const mark=()=>{
+  tick=0;
+  if(document.documentElement.classList.contains('paged')){lit=null;return}
+  const y=bar.getBoundingClientRect().bottom+40;
+  const s=dayEls.filter(e=>e.getBoundingClientRect().top<=y).pop(),id=s?s.id:'';
+  if(id===lit)return;
+  lit=id;
+  tks.forEach(t=>{const on=t.dataset.id==id;t.classList.toggle('on',on);if(on)t.parentElement.scrollLeft=t.offsetLeft-40})};
+const queue=()=>{tick=tick||requestAnimationFrame(mark)};
+addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);queue();
+
+/* 手機翻頁 */
+const root=document.documentElement,$=id=>document.getElementById(id);
+const hero=document.querySelector('.hero'),nav=document.querySelector('.days'),over=$('overview');
+const pages=['overview',...D.map(x=>x.id),'tips'];
+const label=id=>id=='overview'?'總覽':id=='tips'?'資訊':D.find(x=>x.id==id).d;
+hero.dataset.page=over.dataset.page='overview';$('tips').dataset.page='tips';
+document.querySelectorAll('.day').forEach(s=>s.dataset.page=s.id);
+const today=()=>{ /* 泰國日期；1/5 凌晨的班機寫在 1/4 那頁 */
+  const s=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  if(s=='2027-01-05')return 'd0104';
+  const id='d'+s.slice(5).replace('-','');
+  return s>='2026-12-25'&&s<='2027-01-04'&&pages.includes(id)?id:'overview'};
+const fromHash=location.hash.slice(1);
+let cur=pages.includes(fromHash)?fromHash:today();
+const show=id=>{
+  cur=id;const k=pages.indexOf(id);
+  document.querySelectorAll('[data-page]').forEach(s=>s.classList.toggle('cur',s.dataset.page==id));
+  tks.forEach(t=>{const on=t.dataset.id==id;t.classList.toggle('on',on);on?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current')});
+  const a=tks[k],row=a.parentElement;row.scrollTo({left:a.offsetLeft-(row.clientWidth-a.offsetWidth)/2,behavior:'smooth'});
+  const p=pages[k-1],n=pages[k+1];
+  $('pgPrev').disabled=!p;$('pgPrev').textContent=p?'← '+label(p):'';
+  $('pgNext').disabled=!n;$('pgNext').textContent=n?label(n)+' →':'';
+  scrollTo({top:0,behavior:'instant'})};
+const step=d=>{const id=pages[pages.indexOf(cur)+d];id&&show(id)};
+$('pgPrev').onclick=()=>step(-1);$('pgNext').onclick=()=>step(1);
+document.addEventListener('click',e=>{
+  if(!root.classList.contains('paged'))return;
+  const a=e.target.closest('a[href^="#"]'),id=a&&a.getAttribute('href').slice(1);
+  if(pages.includes(id)){e.preventDefault();show(id)}});
+let t0=null;
+document.addEventListener('touchstart',e=>{
+  const t=e.touches[0];
+  /* 避開日期列、多指縮放，以及螢幕邊緣的系統返回手勢 */
+  t0=root.classList.contains('paged')&&e.touches.length==1&&!e.target.closest('.days,.pager')&&t.clientX>24&&t.clientX<innerWidth-24&&!(window.visualViewport&&visualViewport.scale>1.05)?{x:t.clientX,y:t.clientY,at:Date.now()}:null},{passive:true});
+document.addEventListener('touchcancel',()=>{t0=null},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(!t0)return;
+  const t=e.changedTouches[0],dx=t.clientX-t0.x,dy=t.clientY-t0.y,fast=Date.now()-t0.at<700;t0=null;
+  if(fast&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*2&&!String(getSelection()))step(dx<0?1:-1)},{passive:true});
+const mq=matchMedia('(max-width:899px),(max-height:500px) and (pointer:coarse)');
+const apply=()=>{
+  const was=root.classList.contains('paged');
+  root.classList.toggle('paged',mq.matches);
+  if(mq.matches){hero.before(nav);show(cur)}
+  else if(was){over.before(nav);const s=$(cur);cur!='overview'&&s.scrollIntoView({behavior:'instant'})}};
+mq.addEventListener('change',apply);apply();
+}
+</script>
+</body>
 </html>
